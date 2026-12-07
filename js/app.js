@@ -8,6 +8,8 @@ import { renderHmw6 } from './pages/hmw6.js';
 import { renderHmw7 } from './pages/hmw7.js';
 import { renderHmw8 } from './pages/hmw8.js';
 import { renderHmw9 } from './pages/hmw9.js';
+import { renderHmw10 } from './pages/hmw10.js';
+import { renderHmw11 } from './pages/hmw11.js';
 import { initHmw1Simulator } from './homeworks/hmw1/simulator.js';
 import { initHmw1Statistics } from './homeworks/hmw1/statistics-ui.js';
 import { initHmw2Wallet } from './homeworks/hmw2/wallet-ui.js';
@@ -32,6 +34,12 @@ import { initHmw8Efficiency } from './homeworks/hmw8/efficiency-ui.js';
 import { initHmw9Analysis } from './homeworks/hmw9/analysis-ui.js';
 import { initHmw9Lab } from './homeworks/hmw9/lab-ui.js';
 import { initHmw9Simpson } from './homeworks/hmw9/simpson-ui.js';
+import { initHmw10Modes } from './homeworks/hmw10/modes-ui.js';
+import { initHmw10LlnClt } from './homeworks/hmw10/lln-clt-ui.js';
+import { initHmw10SqrtN } from './homeworks/hmw10/sqrt-n-ui.js';
+import { initHmw11Ids } from './homeworks/hmw11/ids-ui.js';
+import { initHmw11BetaBinomial } from './homeworks/hmw11/beta-binomial-ui.js';
+import { initHmw11Normal } from './homeworks/hmw11/normal-ui.js';
 
 // Per aggiungere un nuovo homework, crea il suo modulo e registralo qui.
 // Aggiungi anche il link alla sidebar (index.html) e una card alla dashboard (home.js).
@@ -99,6 +107,20 @@ const routes = {
     label: 'Homework 6',
     title: 'Homework 6 — Statistical Independence',
     render: renderHmw9
+  },
+
+  // Homework 7 has two exercises: 7.1 uses the internal name hmw10,
+  // 7.2 uses hmw11.
+  '/hmw10': {
+    label: 'Homework 7.1',
+    title: 'Homework 7.1 — Modes of Convergence',
+    render: renderHmw10
+  },
+
+  '/hmw11': {
+    label: 'Homework 7.2',
+    title: "Homework 7.2 — Bayes' Theorem and Statistical Inference",
+    render: renderHmw11
   }
 };
 
@@ -242,6 +264,32 @@ function navigate() {
       cleanupAnalysis();
       cleanupLab();
       cleanupSimpson();
+    };
+
+  } else if (path === '/hmw10') {
+
+    // Homework 7.1 — lab 1 (04), lab 2 (05), lab 3 (06).
+    const cleanupModes = initHmw10Modes();
+    const cleanupLlnClt = initHmw10LlnClt();
+    const cleanupSqrtN = initHmw10SqrtN();
+
+    disposeHomework = () => {
+      cleanupModes();
+      cleanupLlnClt();
+      cleanupSqrtN();
+    };
+
+  } else if (path === '/hmw11') {
+
+    // Homework 7.2 — IDS alert (04), phishing test (05), latency (06).
+    const cleanupIds = initHmw11Ids();
+    const cleanupBeta = initHmw11BetaBinomial();
+    const cleanupNormal = initHmw11Normal();
+
+    disposeHomework = () => {
+      cleanupIds();
+      cleanupBeta();
+      cleanupNormal();
     };
 
   } else {

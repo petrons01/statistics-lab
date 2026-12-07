@@ -4836,3 +4836,76 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
   }
 
 }
+
+
+/* =====================================================
+   HOMEWORK 7.1 (internal: hmw10) — MODES OF CONVERGENCE
+   ===================================================== */
+
+/* Verdicts in the tables of lab 1 */
+
+.hmw10-yes {
+  color: #67e2c5;
+}
+
+.hmw10-no {
+  color: #f28b82;
+}
+
+.hmw4-table tbody tr.hmw10-row-fail th,
+.hmw4-table tbody tr.hmw10-row-fail td {
+  background: rgba(242, 139, 130, 0.08);
+}
+
+/* Diagrams too detailed to shrink: on phones they keep a readable
+   width and scroll sideways inside their frame */
+
+.hmw10-figure-scroll {
+  overflow-x: auto;
+}
+
+@media (max-width: 650px) {
+
+  .hmw10-figure-scroll svg {
+    min-width: 560px;
+  }
+
+}
+
+/* The six-sequence table: centred check marks */
+
+.hmw10-verdicts td {
+  text-align: center;
+}
+
+.hmw10-verdicts td:last-child {
+  text-align: left;
+  white-space: normal;
+  min-width: 180px;
+}
+
+
+/* =====================================================
+   HOMEWORK 7.2 (internal: hmw11) — BAYES
+   ===================================================== */
+
+/* The natural-frequency tree of example 1 */
+
+.hmw9-dag.hmw11-tree svg {
+  max-width: 640px;
+}
+
+/* Long text in the table of the three components */
+
+.hmw4-table.hmw11-components td {
+  white-space: normal;
+  text-align: left;
+  min-width: 160px;
+  line-height: 1.55;
+}
+
+/* Advantages and limitations side by side */
+
+.hmw11-pros-cons h3 {
+  margin-top: 6px;
+}

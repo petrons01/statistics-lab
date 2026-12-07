@@ -27,7 +27,7 @@ export function renderHome() {
           <h2 id="hw-title">Homework collection</h2>
         </div>
 
-        <span class="section-counter">06 UNITS · 09 EXERCISES</span>
+        <span class="section-counter">07 UNITS · 11 EXERCISES</span>
       </div>
 
       <!-- HOMEWORK 1 -->
@@ -510,6 +510,87 @@ export function renderHome() {
 
             <div class="card-bottom">
               <span class="tag">CONTINGENCY · χ² · CAUSALITY</span>
+
+              <span class="homework-status homework-status--done">
+                <span aria-hidden="true">✓</span>
+                Done
+              </span>
+            </div>
+
+          </a>
+
+        </div>
+
+      </section>
+
+      <section class="homework-unit" aria-labelledby="homework-7-title">
+
+        <div class="section-heading">
+
+          <h3 id="homework-7-title">
+            Homework 7
+          </h3>
+
+          <span class="section-counter">
+            2/2 COMPLETED
+          </span>
+
+        </div>
+
+
+        <div class="homework-grid">
+
+          <!-- Homework 7.1: Modes of convergence (internal route /hmw10) -->
+          <a class="homework-card" href="#/hmw10">
+
+            <div class="card-top">
+              <span class="card-code">HMW / 7.1</span>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
+
+            <div class="card-illustration wallet-illustration"
+                aria-hidden="true">
+              <span>a.s.</span><i>⇒</i><span>P</span><i>⇒</i><span>d</span>
+            </div>
+
+            <h3>Modes of<br />Convergence</h3>
+
+            <p>
+              Four meanings of X<sub>n</sub> → X, their implications and counterexamples, the sense in which the LLN and the CLT hold, and why √n.
+            </p>
+
+            <div class="card-bottom">
+              <span class="tag">LLN · CLT · √n</span>
+
+              <span class="homework-status homework-status--done">
+                <span aria-hidden="true">✓</span>
+                Done
+              </span>
+            </div>
+
+          </a>
+
+          <!-- Homework 7.2: Bayes' theorem (internal route /hmw11) -->
+          <a class="homework-card" href="#/hmw11">
+
+            <div class="card-top">
+              <span class="card-code">HMW / 7.2</span>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
+
+            <div class="card-illustration wallet-illustration"
+                aria-hidden="true">
+              <span>PRIOR</span><i>×</i><span>LIK.</span><i>→</i><span>POST.</span>
+            </div>
+
+            <h3>Bayes' Theorem and<br />Statistical Inference</h3>
+
+            <p>
+              Conditional probability, the base-rate fallacy of an IDS alert, and how priors and likelihoods shape the posterior of a phishing click rate.
+            </p>
+
+            <div class="card-bottom">
+              <span class="tag">PRIOR · LIKELIHOOD · POSTERIOR</span>
 
               <span class="homework-status homework-status--done">
                 <span aria-hidden="true">✓</span>

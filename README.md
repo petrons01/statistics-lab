@@ -25,6 +25,8 @@ and security analysis.
 | Homework 5.1 | Riemann and Lebesgue Integration | Completed |
 | Homework 5.2 | Numerical Computation of the Normal CDF | Completed |
 | Homework 6 | Statistical Independence | Completed |
+| Homework 7.1 | Modes of Convergence | Completed |
+| Homework 7.2 | Bayes' Theorem and Statistical Inference | Completed |
 
 ### Homework 1.1 — Elliptic Curve Cryptography
 
@@ -473,6 +475,48 @@ pair of categorical columns of a bivariate dataset (X, F):
 Visitors can also load their own CSV file; it is read in the
 browser and never uploaded.
 
+### Homework 7.1 — Modes of Convergence
+
+**Route:** `#/hmw10`
+
+The four main modes of convergence (almost sure, in probability, in
+mean square, in distribution), defined on one probability space, with
+the implications between them (and their proofs), the partial
+converses, the Borel–Cantelli lemmas and six sequences that separate
+the modes. Three labs:
+
+- Six sequences (sample mean, Bernoulli(1/n), Bernoulli(1/n²), the
+  growing spike n·1{U < 1/n}, the typewriter, −Z): 2,000 simulated
+  paths, the four quantities each definition requires to vanish, and
+  their exact values. Convergence in distribution is measured with the
+  Lévy distance, which handles constant limits.
+- The LLN and the CLT on the same paths: X̄_n settles, while
+  Z_n = S_n/√n keeps oscillating (law of the iterated logarithm) and
+  P(|Z_2n − Z_n| > ½) stays near 0.514: convergence in distribution
+  only.
+- The √n law: the spread of X̄_n for independent, AR(1),
+  equicorrelated and Cauchy data, and the scaling n^α.
+
+### Homework 7.2 — Bayes' Theorem and Statistical Inference
+
+**Route:** `#/hmw11`
+
+Conditional probability, total probability, Bayes' theorem (also in
+odds form), and the three components of Bayesian inference (prior,
+likelihood, posterior), with sequential updating and conjugate priors.
+Three security examples, computed exactly:
+
+- An intrusion-detection alert: the base-rate fallacy, natural
+  frequencies, and a second independent detector.
+- The click rate of a phishing test: Beta prior and binomial
+  likelihood, four priors on the same data, credible against
+  Clopper–Pearson confidence intervals, updating email by email.
+- The mean latency of a new release: normal prior and likelihood with
+  known σ, precisions that add, shrinkage and prior–data conflict.
+
+The incomplete beta function (continued fraction) and its quantiles
+are checked against SciPy.
+
 ---
 
 ## Statistical Datasets
@@ -561,7 +605,9 @@ statistics-lab/
     |   |-- hmw6.js
     |   |-- hmw7.js
     |   |-- hmw8.js
-    |   `-- hmw9.js
+    |   |-- hmw9.js
+    |   |-- hmw10.js
+    |   `-- hmw11.js
     |
     `-- homeworks/
         |
@@ -637,18 +683,35 @@ statistics-lab/
         |   |-- efficiency-ui.js
         |   `-- conclusion.js
         |
-        `-- hmw9/
-            |-- dataset.js
-            |-- contingency.js
-            |-- chi-square.js
-            |-- permutation.js
-            |-- simulation.js
-            |-- simpson.js
-            |-- bar-chart.js
-            |-- format.js
-            |-- analysis-ui.js
-            |-- lab-ui.js
-            |-- simpson-ui.js
+        |-- hmw9/
+        |   |-- dataset.js
+        |   |-- contingency.js
+        |   |-- chi-square.js
+        |   |-- permutation.js
+        |   |-- simulation.js
+        |   |-- simpson.js
+        |   |-- bar-chart.js
+        |   |-- format.js
+        |   |-- analysis-ui.js
+        |   |-- lab-ui.js
+        |   |-- simpson-ui.js
+        |   `-- conclusion.js
+        |
+        |-- hmw10/
+        |   |-- sequences.js
+        |   |-- lln-clt.js
+        |   |-- sqrt-n.js
+        |   |-- chart-helpers.js
+        |   |-- modes-ui.js
+        |   |-- lln-clt-ui.js
+        |   |-- sqrt-n-ui.js
+        |   `-- conclusion.js
+        |
+        `-- hmw11/
+            |-- bayes.js
+            |-- ids-ui.js
+            |-- beta-binomial-ui.js
+            |-- normal-ui.js
             `-- conclusion.js
 ```
 
@@ -656,12 +719,15 @@ statistics-lab/
 interactive modules were created, not the course numbering:
 `hmw3` is displayed as Homework 2, `hmw4` as Homework 3, and
 `hmw5` and `hmw6` as Homework 4.1 and 4.2, `hmw7` and `hmw8` as
-Homework 5.1 and 5.2, `hmw9` as Homework 6. Homework 4.1 and 4.2 reuse the random
+Homework 5.1 and 5.2, `hmw9` as Homework 6, `hmw10` and `hmw11` as
+Homework 7.1 and 7.2. Homework 4.1 and 4.2 reuse the random
 generator and the SVG charts of `hmw4`, and Homework 4.2 uses the
 Welford module of `hmw5`. Homework 5.1 and 5.2 reuse the SVG charts
 of `hmw4`; Homework 5.2 uses the trapezoidal and Simpson rules of
 `hmw7`. Homework 6 reuses the random generator and the SVG charts of
-`hmw4`.
+`hmw4`. Homework 7 reuses the random generator and the SVG charts of
+`hmw4`, ln Γ from `hmw9` and Φ from `hmw8`; Homework 7.2 uses the
+chart helpers and the normal generator of `hmw10`.
 
 ---
 
@@ -680,6 +746,8 @@ using vanilla JavaScript and ES Modules.
 - `js/homeworks/hmw7/` contains the Riemann and Lebesgue integration methods and the pathological functions.
 - `js/homeworks/hmw8/` contains the methods for the normal CDF and their reference values.
 - `js/homeworks/hmw9/` contains the contingency tables, the χ² test, the permutation test and the independence simulator.
+- `js/homeworks/hmw10/` contains the sequences and simulations of the modes of convergence, the LLN/CLT paths and the √n experiment.
+- `js/homeworks/hmw11/` contains the Bayesian models (Bayes for events, Beta–binomial, normal–normal) and the incomplete beta function.
 - `js/app.js` manages hash-based navigation and initialization.
 - `css/styles.css` provides shared styling and responsive layouts.
 - `data/corpus/` stores the statistical reference and evaluation texts.
