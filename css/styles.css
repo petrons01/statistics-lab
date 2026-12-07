@@ -4909,3 +4909,45 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .hmw11-pros-cons h3 {
   margin-top: 6px;
 }
+
+
+/* =====================================================
+   HOMEWORK 8 (internal: hmw12) — CORRELATION AND REGRESSION
+   ===================================================== */
+
+/* The draw-mode controls and the diagonal legend entry are shown
+   only when needed: [hidden] must win over display: grid / flex. */
+
+.hmw12-draw-controls[hidden],
+.hmw4-legend span[hidden] {
+  display: none;
+}
+
+.hmw12-draw-controls {
+  margin-top: 0;
+}
+
+/* Formulas in the verification table stay on one line */
+
+.hmw4-table.hmw12-check td:nth-child(2) {
+  text-align: left;
+  white-space: nowrap;
+}
+
+.hmw4-table.hmw12-check th[scope="row"] {
+  white-space: normal;
+  min-width: 150px;
+}
+
+/* Long formulas: smaller type, broken at the equals signs */
+
+.math-display.hmw12-math {
+  font-size: clamp(15px, 1.7vw, 22px);
+  line-height: 1.7;
+}
+
+/* A paragraph right after a list needs its own space */
+
+#hmw12-independence .hmw9-list + p {
+  margin-top: 16px;
+}
