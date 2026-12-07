@@ -11,6 +11,8 @@ import { renderHmw9 } from './pages/hmw9.js';
 import { renderHmw10 } from './pages/hmw10.js';
 import { renderHmw11 } from './pages/hmw11.js';
 import { renderHmw12 } from './pages/hmw12.js';
+import { renderHmw13 } from './pages/hmw13.js';
+import { renderHmw14 } from './pages/hmw14.js';
 import { initHmw1Simulator } from './homeworks/hmw1/simulator.js';
 import { initHmw1Statistics } from './homeworks/hmw1/statistics-ui.js';
 import { initHmw2Wallet } from './homeworks/hmw2/wallet-ui.js';
@@ -43,6 +45,8 @@ import { initHmw11BetaBinomial } from './homeworks/hmw11/beta-binomial-ui.js';
 import { initHmw11Normal } from './homeworks/hmw11/normal-ui.js';
 import { initHmw12Lab } from './homeworks/hmw12/regression-ui.js';
 import { initHmw12Independence } from './homeworks/hmw12/independence-ui.js';
+import { initHmw13Lab } from './homeworks/hmw13/lab-ui.js';
+import { initHmw14Lab } from './homeworks/hmw14/lab-ui.js';
 
 // Per aggiungere un nuovo homework, crea il suo modulo e registralo qui.
 // Aggiungi anche il link alla sidebar (index.html) e una card alla dashboard (home.js).
@@ -131,6 +135,20 @@ const routes = {
     label: 'Homework 8',
     title: 'Homework 8 — Correlation and Regression',
     render: renderHmw12
+  },
+
+  // Homework 9 has two exercises: 9.1 uses the internal name hmw13,
+  // 9.2 uses hmw14.
+  '/hmw13': {
+    label: 'Homework 9.1',
+    title: 'Homework 9.1 — The Poisson Process',
+    render: renderHmw13
+  },
+
+  '/hmw14': {
+    label: 'Homework 9.2',
+    title: 'Homework 9.2 — Quadratic Regression and R²',
+    render: renderHmw14
   }
 };
 
@@ -312,6 +330,16 @@ function navigate() {
       cleanupLab();
       cleanupIndependence();
     };
+
+  } else if (path === '/hmw13') {
+
+    // Homework 9.1 — one simulation, sections 04–06.
+    disposeHomework = initHmw13Lab();
+
+  } else if (path === '/hmw14') {
+
+    // Homework 9.2 — lab on real data (04).
+    disposeHomework = initHmw14Lab();
 
   } else {
     
