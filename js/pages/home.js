@@ -27,7 +27,7 @@ export function renderHome() {
           <h2 id="hw-title">Homework collection</h2>
         </div>
 
-        <span class="section-counter">07 UNITS · 11 EXERCISES</span>
+        <span class="section-counter">08 UNITS · 12 EXERCISES</span>
       </div>
 
       <!-- HOMEWORK 1 -->
@@ -591,6 +591,57 @@ export function renderHome() {
 
             <div class="card-bottom">
               <span class="tag">PRIOR · LIKELIHOOD · POSTERIOR</span>
+
+              <span class="homework-status homework-status--done">
+                <span aria-hidden="true">✓</span>
+                Done
+              </span>
+            </div>
+
+          </a>
+
+        </div>
+
+      </section>
+
+      <section class="homework-unit" aria-labelledby="homework-8-title">
+
+        <div class="section-heading">
+
+          <h3 id="homework-8-title">
+            Homework 8
+          </h3>
+
+          <span class="section-counter">
+            1/1 COMPLETED
+          </span>
+
+        </div>
+
+
+        <div class="homework-grid">
+
+          <!-- Homework 8: Correlation and regression (internal route /hmw12) -->
+          <a class="homework-card" href="#/hmw12">
+
+            <div class="card-top">
+              <span class="card-code">HMW / 08</span>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
+
+            <div class="card-illustration wallet-illustration"
+                aria-hidden="true">
+              <span>b</span><i>×</i><span>b′</span><i>=</i><span>r²</span>
+            </div>
+
+            <h3>Correlation and<br />Regression</h3>
+
+            <p>
+              Least squares solved, the two regression lines on Galton's heights and Anscombe's quartet, r as the geometric mean of the slopes, and why uncorrelated is not independent.
+            </p>
+
+            <div class="card-bottom">
+              <span class="tag">r · LEAST SQUARES · INDEPENDENCE</span>
 
               <span class="homework-status homework-status--done">
                 <span aria-hidden="true">✓</span>

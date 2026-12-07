@@ -27,6 +27,7 @@ and security analysis.
 | Homework 6 | Statistical Independence | Completed |
 | Homework 7.1 | Modes of Convergence | Completed |
 | Homework 7.2 | Bayes' Theorem and Statistical Inference | Completed |
+| Homework 8 | Correlation and Regression | Completed |
 
 ### Homework 1.1 — Elliptic Curve Cryptography
 
@@ -517,6 +518,27 @@ Three security examples, computed exactly:
 The incomplete beta function (continued fraction) and its quantiles
 are checked against SciPy.
 
+### Homework 8 — Correlation and Regression
+
+**Route:** `#/hmw12`
+
+Covariance and Pearson's correlation (properties, |r| ≤ 1 by
+Cauchy–Schwarz), the least-squares problem solved for a and b through
+the normal equations, and the two regression lines (Y on X and X on
+Y), with the proof that b · b′ = r², so that r = sign(b) · √(b · b′)
+is the geometric mean of the two regression coefficients.
+
+- A lab that computes both lines and checks the identity on Galton's
+  heights, the four Anscombe sets, points drawn by clicking on the
+  chart, or a CSV file loaded by the visitor; original or standard
+  units (regression toward the mean).
+- The proof that independence implies uncorrelation, counterexamples
+  to the converse (Y = X², points on a circle, Y = |X|), and a
+  simulation that compares r with the χ² test of independence of
+  Homework 6 on quartile classes.
+
+All the statistics are checked against NumPy.
+
 ---
 
 ## Statistical Datasets
@@ -566,6 +588,21 @@ Homework 6 uses two real datasets, stored as one record per line in
   398–404. The published counts (R dataset `UCBAdmissions`) are
   expanded into one record per applicant.
 
+Homework 8 uses two classic datasets, stored in `data/regression/`:
+
+| Dataset | File | Records | Columns |
+|---|---|---|---|
+| Galton's family heights, 1886 | `galton-1886.csv` | 928 children | `parent` (mid-parent height, in), `child` (in) |
+| Anscombe's quartet, 1973 | `anscombe-1973.csv` | 11 rows | `x1`, `y1`, …, `x4`, `y4` |
+
+- Galton: F. Galton, "Regression towards mediocrity in hereditary
+  stature", *Journal of the Anthropological Institute of Great
+  Britain and Ireland* 15 (1886), 246–263; table `Galton` of the R
+  package HistData (M. Friendly). Heights are recorded in classes 1
+  inch wide, and female heights were multiplied by 1.08 by Galton.
+- Anscombe: F. J. Anscombe, "Graphs in statistical analysis", *The
+  American Statistician* 27(1) (1973), 17–21.
+
 ---
 
 ## Project Structure
@@ -588,9 +625,13 @@ statistics-lab/
 |   |   |-- english-reference.txt
 |   |   `-- english-evaluation.txt
 |   |
-|   `-- independence/
-|       |-- nsl-kdd-test.csv
-|       `-- ucb-admissions-1973.csv
+|   |-- independence/
+|   |   |-- nsl-kdd-test.csv
+|   |   `-- ucb-admissions-1973.csv
+|   |
+|   `-- regression/
+|       |-- galton-1886.csv
+|       `-- anscombe-1973.csv
 |
 `-- js/
     |-- app.js
@@ -607,7 +648,8 @@ statistics-lab/
     |   |-- hmw8.js
     |   |-- hmw9.js
     |   |-- hmw10.js
-    |   `-- hmw11.js
+    |   |-- hmw11.js
+    |   `-- hmw12.js
     |
     `-- homeworks/
         |
@@ -707,11 +749,19 @@ statistics-lab/
         |   |-- sqrt-n-ui.js
         |   `-- conclusion.js
         |
-        `-- hmw11/
-            |-- bayes.js
-            |-- ids-ui.js
-            |-- beta-binomial-ui.js
-            |-- normal-ui.js
+        |-- hmw11/
+        |   |-- bayes.js
+        |   |-- ids-ui.js
+        |   |-- beta-binomial-ui.js
+        |   |-- normal-ui.js
+        |   `-- conclusion.js
+        |
+        `-- hmw12/
+            |-- regression.js
+            |-- simulation.js
+            |-- scatter-chart.js
+            |-- regression-ui.js
+            |-- independence-ui.js
             `-- conclusion.js
 ```
 
@@ -720,14 +770,17 @@ interactive modules were created, not the course numbering:
 `hmw3` is displayed as Homework 2, `hmw4` as Homework 3, and
 `hmw5` and `hmw6` as Homework 4.1 and 4.2, `hmw7` and `hmw8` as
 Homework 5.1 and 5.2, `hmw9` as Homework 6, `hmw10` and `hmw11` as
-Homework 7.1 and 7.2. Homework 4.1 and 4.2 reuse the random
+Homework 7.1 and 7.2, `hmw12` as Homework 8. Homework 4.1 and 4.2 reuse the random
 generator and the SVG charts of `hmw4`, and Homework 4.2 uses the
 Welford module of `hmw5`. Homework 5.1 and 5.2 reuse the SVG charts
 of `hmw4`; Homework 5.2 uses the trapezoidal and Simpson rules of
 `hmw7`. Homework 6 reuses the random generator and the SVG charts of
 `hmw4`. Homework 7 reuses the random generator and the SVG charts of
 `hmw4`, ln Γ from `hmw9` and Φ from `hmw8`; Homework 7.2 uses the
-chart helpers and the normal generator of `hmw10`.
+chart helpers and the normal generator of `hmw10`. Homework 8 uses
+the CSV reader, the contingency tables and the χ² test of `hmw9`, the
+random generator and the charts of `hmw4`, and the normal generator
+of `hmw10`.
 
 ---
 
@@ -748,6 +801,7 @@ using vanilla JavaScript and ES Modules.
 - `js/homeworks/hmw9/` contains the contingency tables, the χ² test, the permutation test and the independence simulator.
 - `js/homeworks/hmw10/` contains the sequences and simulations of the modes of convergence, the LLN/CLT paths and the √n experiment.
 - `js/homeworks/hmw11/` contains the Bayesian models (Bayes for events, Beta–binomial, normal–normal) and the incomplete beta function.
+- `js/homeworks/hmw12/` contains the correlation and regression statistics, the scatter chart with both regression lines and the independence simulation.
 - `js/app.js` manages hash-based navigation and initialization.
 - `css/styles.css` provides shared styling and responsive layouts.
 - `data/corpus/` stores the statistical reference and evaluation texts.

@@ -10,6 +10,7 @@ import { renderHmw8 } from './pages/hmw8.js';
 import { renderHmw9 } from './pages/hmw9.js';
 import { renderHmw10 } from './pages/hmw10.js';
 import { renderHmw11 } from './pages/hmw11.js';
+import { renderHmw12 } from './pages/hmw12.js';
 import { initHmw1Simulator } from './homeworks/hmw1/simulator.js';
 import { initHmw1Statistics } from './homeworks/hmw1/statistics-ui.js';
 import { initHmw2Wallet } from './homeworks/hmw2/wallet-ui.js';
@@ -40,6 +41,8 @@ import { initHmw10SqrtN } from './homeworks/hmw10/sqrt-n-ui.js';
 import { initHmw11Ids } from './homeworks/hmw11/ids-ui.js';
 import { initHmw11BetaBinomial } from './homeworks/hmw11/beta-binomial-ui.js';
 import { initHmw11Normal } from './homeworks/hmw11/normal-ui.js';
+import { initHmw12Lab } from './homeworks/hmw12/regression-ui.js';
+import { initHmw12Independence } from './homeworks/hmw12/independence-ui.js';
 
 // Per aggiungere un nuovo homework, crea il suo modulo e registralo qui.
 // Aggiungi anche il link alla sidebar (index.html) e una card alla dashboard (home.js).
@@ -121,6 +124,13 @@ const routes = {
     label: 'Homework 7.2',
     title: "Homework 7.2 — Bayes' Theorem and Statistical Inference",
     render: renderHmw11
+  },
+
+  // Homework 8 has a single exercise (internal name hmw12).
+  '/hmw12': {
+    label: 'Homework 8',
+    title: 'Homework 8 — Correlation and Regression',
+    render: renderHmw12
   }
 };
 
@@ -290,6 +300,17 @@ function navigate() {
       cleanupIds();
       cleanupBeta();
       cleanupNormal();
+    };
+
+  } else if (path === '/hmw12') {
+
+    // Homework 8 — lab (04), independence simulation (05).
+    const cleanupLab = initHmw12Lab();
+    const cleanupIndependence = initHmw12Independence();
+
+    disposeHomework = () => {
+      cleanupLab();
+      cleanupIndependence();
     };
 
   } else {
