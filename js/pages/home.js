@@ -27,7 +27,7 @@ export function renderHome() {
           <h2 id="hw-title">Homework collection</h2>
         </div>
 
-        <span class="section-counter">08 UNITS · 12 EXERCISES</span>
+        <span class="section-counter">09 UNITS · 14 EXERCISES</span>
       </div>
 
       <!-- HOMEWORK 1 -->
@@ -642,6 +642,87 @@ export function renderHome() {
 
             <div class="card-bottom">
               <span class="tag">r · LEAST SQUARES · INDEPENDENCE</span>
+
+              <span class="homework-status homework-status--done">
+                <span aria-hidden="true">✓</span>
+                Done
+              </span>
+            </div>
+
+          </a>
+
+        </div>
+
+      </section>
+
+      <section class="homework-unit" aria-labelledby="homework-9-title">
+
+        <div class="section-heading">
+
+          <h3 id="homework-9-title">
+            Homework 9
+          </h3>
+
+          <span class="section-counter">
+            2/2 COMPLETED
+          </span>
+
+        </div>
+
+
+        <div class="homework-grid">
+
+          <!-- Homework 9.1: Poisson process (internal route /hmw13) -->
+          <a class="homework-card" href="#/hmw13">
+
+            <div class="card-top">
+              <span class="card-code">HMW / 9.1</span>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
+
+            <div class="card-illustration wallet-illustration"
+                aria-hidden="true">
+              <span>N(t)</span><i>→</i><span>Exp(λ)</span><i>→</i><span>Γ(n, λ)</span>
+            </div>
+
+            <h3>The Poisson<br />Process</h3>
+
+            <p>
+              Failed logins simulated from the definition, with proofs that the gaps are exponential and the arrival times Gamma, checked against the simulation.
+            </p>
+
+            <div class="card-bottom">
+              <span class="tag">COUNTS · GAPS · ARRIVAL TIMES</span>
+
+              <span class="homework-status homework-status--done">
+                <span aria-hidden="true">✓</span>
+                Done
+              </span>
+            </div>
+
+          </a>
+
+          <!-- Homework 9.2: Quadratic regression (internal route /hmw14) -->
+          <a class="homework-card" href="#/hmw14">
+
+            <div class="card-top">
+              <span class="card-code">HMW / 9.2</span>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
+
+            <div class="card-illustration wallet-illustration"
+                aria-hidden="true">
+              <span>a+bx+cx²</span><i>→</i><span>R²</span><i>≥</i><span>r²</span>
+            </div>
+
+            <h3>Quadratic Regression<br />and R²</h3>
+
+            <p>
+              The least-squares parabola, why R² is always r(y, ŷ)², and exactly when it equals the square of Pearson's r.
+            </p>
+
+            <div class="card-bottom">
+              <span class="tag">PARABOLA · R² · RESIDUALS</span>
 
               <span class="homework-status homework-status--done">
                 <span aria-hidden="true">✓</span>

@@ -4951,3 +4951,40 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 #hmw12-independence .hmw9-list + p {
   margin-top: 16px;
 }
+
+
+/* =====================================================
+   HOMEWORK 9 (internal: hmw13, hmw14) — POISSON PROCESS, QUADRATIC REGRESSION
+   ===================================================== */
+
+/* 9.2: a separator after each pair of rows that must agree */
+
+.hmw4-table tr.hmw14-pair-end th,
+.hmw4-table tr.hmw14-pair-end td {
+  border-bottom: 2px solid #355464;
+}
+
+/* 9.2: the comparison table has sentences in its cells */
+
+.hmw4-table.hmw14-compare td {
+  white-space: normal;
+  text-align: left;
+  min-width: 170px;
+  line-height: 1.55;
+}
+
+/* 9.2: space between a list or a table and the paragraph that follows */
+
+.hmw14-gap {
+  margin-top: 16px;
+}
+
+.hmw4-table.hmw14-compare th {
+  text-align: left;
+}
+
+.hmw4-table.hmw14-readings td:last-child {
+  text-align: left;
+  white-space: normal;
+  min-width: 200px;
+}

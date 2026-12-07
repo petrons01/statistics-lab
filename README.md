@@ -28,6 +28,8 @@ and security analysis.
 | Homework 7.1 | Modes of Convergence | Completed |
 | Homework 7.2 | Bayes' Theorem and Statistical Inference | Completed |
 | Homework 8 | Correlation and Regression | Completed |
+| Homework 9.1 | The Poisson Process | Completed |
+| Homework 9.2 | Quadratic Regression and R² | Completed |
 
 ### Homework 1.1 — Elliptic Curve Cryptography
 
@@ -539,6 +541,47 @@ is the geometric mean of the two regression coefficients.
 
 All the statistics are checked against NumPy.
 
+### Homework 9.1 — The Poisson Process
+
+**Route:** `#/hmw13`
+
+Three equivalent definitions of the Poisson process and the proofs of
+its laws: the counts N(t) are Poisson(λt) (differential equations and
+the binomial limit), the interarrival times are i.i.d. Exp(λ) (joint
+density of the arrival times and a change of variables), the absence
+of memory, the arrival times S_n are Gamma(n, λ) (through the counts
+and by convolution), and the uniformity of the arrival times given
+their number.
+
+- Failed login attempts against a server, simulated from the
+  definition (independent coins in tiny time slots), so that the
+  exponential law is not put in; Poisson counts with uniform times and
+  sums of exponential gaps are available for comparison.
+- Paths of N(t) and the distribution of N(T) against Poisson(λT).
+- Interarrival and arrival times: histograms against the densities,
+  empirical against theoretical CDFs, Kolmogorov–Smirnov distance and
+  p-value, memorylessness, normal approximation of S_n.
+
+The Gamma and Poisson functions and the KS p-value are checked against
+SciPy.
+
+### Homework 9.2 — Quadratic Regression and R²
+
+**Route:** `#/hmw14`
+
+The least-squares parabola y = a + bx + cx² (normal equations, the
+condition of three distinct x, a stable solution on standardized x),
+and the coefficient of determination: SST = SSR + SSE with an
+intercept, R² = r(y, ŷ)² for every least-squares fit, R² = r(x, y)²
+for a line, and for a parabola R² ≥ r² with equality if and only if
+the fitted curvature is zero.
+
+- A lab on Galton's heights, the four Anscombe sets, points drawn by
+  clicking, or a CSV file: line and parabola, residual plots, adjusted
+  R², and the identities of the theory checked numerically.
+
+The coefficients and R² are checked against NumPy.
+
 ---
 
 ## Statistical Datasets
@@ -603,6 +646,9 @@ Homework 8 uses two classic datasets, stored in `data/regression/`:
 - Anscombe: F. J. Anscombe, "Graphs in statistical analysis", *The
   American Statistician* 27(1) (1973), 17–21.
 
+Homework 9.2 uses the same two files. Homework 9.1 uses simulated data
+only.
+
 ---
 
 ## Project Structure
@@ -649,7 +695,9 @@ statistics-lab/
     |   |-- hmw9.js
     |   |-- hmw10.js
     |   |-- hmw11.js
-    |   `-- hmw12.js
+    |   |-- hmw12.js
+    |   |-- hmw13.js
+    |   `-- hmw14.js
     |
     `-- homeworks/
         |
@@ -756,12 +804,23 @@ statistics-lab/
         |   |-- normal-ui.js
         |   `-- conclusion.js
         |
-        `-- hmw12/
-            |-- regression.js
-            |-- simulation.js
-            |-- scatter-chart.js
-            |-- regression-ui.js
-            |-- independence-ui.js
+        |-- hmw12/
+        |   |-- regression.js
+        |   |-- simulation.js
+        |   |-- scatter-chart.js
+        |   |-- regression-ui.js
+        |   |-- independence-ui.js
+        |   `-- conclusion.js
+        |
+        |-- hmw13/
+        |   |-- poisson.js
+        |   |-- simulation.js
+        |   |-- lab-ui.js
+        |   `-- conclusion.js
+        |
+        `-- hmw14/
+            |-- quadratic.js
+            |-- lab-ui.js
             `-- conclusion.js
 ```
 
@@ -770,7 +829,8 @@ interactive modules were created, not the course numbering:
 `hmw3` is displayed as Homework 2, `hmw4` as Homework 3, and
 `hmw5` and `hmw6` as Homework 4.1 and 4.2, `hmw7` and `hmw8` as
 Homework 5.1 and 5.2, `hmw9` as Homework 6, `hmw10` and `hmw11` as
-Homework 7.1 and 7.2, `hmw12` as Homework 8. Homework 4.1 and 4.2 reuse the random
+Homework 7.1 and 7.2, `hmw12` as Homework 8, `hmw13` and `hmw14` as
+Homework 9.1 and 9.2. Homework 4.1 and 4.2 reuse the random
 generator and the SVG charts of `hmw4`, and Homework 4.2 uses the
 Welford module of `hmw5`. Homework 5.1 and 5.2 reuse the SVG charts
 of `hmw4`; Homework 5.2 uses the trapezoidal and Simpson rules of
@@ -780,7 +840,9 @@ of `hmw4`; Homework 5.2 uses the trapezoidal and Simpson rules of
 chart helpers and the normal generator of `hmw10`. Homework 8 uses
 the CSV reader, the contingency tables and the χ² test of `hmw9`, the
 random generator and the charts of `hmw4`, and the normal generator
-of `hmw10`.
+of `hmw10`. Homework 9.1 uses the random generator and the charts of
+`hmw4`, ln Γ from `hmw9` and Φ from `hmw10`; Homework 9.2 uses the
+datasets, statistics and scatter chart of `hmw12`.
 
 ---
 
@@ -802,6 +864,8 @@ using vanilla JavaScript and ES Modules.
 - `js/homeworks/hmw10/` contains the sequences and simulations of the modes of convergence, the LLN/CLT paths and the √n experiment.
 - `js/homeworks/hmw11/` contains the Bayesian models (Bayes for events, Beta–binomial, normal–normal) and the incomplete beta function.
 - `js/homeworks/hmw12/` contains the correlation and regression statistics, the scatter chart with both regression lines and the independence simulation.
+- `js/homeworks/hmw13/` contains the Poisson process simulations, the exponential, Gamma and Poisson laws and the Kolmogorov–Smirnov test.
+- `js/homeworks/hmw14/` contains the least-squares parabola and the comparison of R² with r².
 - `js/app.js` manages hash-based navigation and initialization.
 - `css/styles.css` provides shared styling and responsive layouts.
 - `data/corpus/` stores the statistical reference and evaluation texts.
