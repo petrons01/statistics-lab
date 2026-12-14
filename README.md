@@ -30,6 +30,9 @@ and security analysis.
 | Homework 8 | Correlation and Regression | Completed |
 | Homework 9.1 | The Poisson Process | Completed |
 | Homework 9.2 | Quadratic Regression and R² | Completed |
+| Homework 10.1 | Geometric Brownian Motion and Ornstein–Uhlenbeck | Completed |
+| Homework 10.2 | From the Multinomial to the Poisson Distribution | Completed |
+| Homework 10.3 | Markov's and Chebyshev's Inequalities | Completed |
 
 ### Homework 1.1 — Elliptic Curve Cryptography
 
@@ -582,6 +585,47 @@ the fitted curvature is zero.
 
 The coefficients and R² are checked against NumPy.
 
+### Homework 10.1 — Geometric Brownian Motion and Ornstein–Uhlenbeck
+
+**Route:** `#/hmw15`
+
+The Poisson simulation of Homework 9.1, compensated and rescaled,
+M(t) = (N(t) − λt)/√λ, converges to a Brownian motion as λ grows. The
+same noise drives a geometric Brownian motion (a token price: Itô's
+formula, lognormal law, mean against median) and an Ornstein–Uhlenbeck
+process (a server response time: integrating factor, Gaussian law,
+stationary distribution, half-life).
+
+- Paths of the noise, of S and of X with the same colours; simulated
+  mean and 5–95% quantiles against the theory; laws at time T against
+  the lognormal and normal densities.
+- Poisson noise with λ from 1 to 1000 or Gaussian noise; exact updates
+  or Euler–Maruyama.
+
+### Homework 10.2 — From the Multinomial to the Poisson Distribution
+
+**Route:** `#/hmw16`
+
+The counts of k rare categories among n trials, with probabilities
+λ_i/n, converge to independent Poisson(λ_i): proofs through the
+probabilities and through generating functions, the vanishing
+covariance −λ_iλ_j/n, and Le Cam's bound Λ²/n. The lab computes the
+exact total variation distances (marginal and joint) for n from a few
+to 10⁵ and simulates the multinomial, with connections classified by
+attack type.
+
+### Homework 10.3 — Markov's and Chebyshev's Inequalities
+
+**Route:** `#/hmw17`
+
+Proofs for discrete, continuous and general random variables,
+distributions that attain the bounds, and extensions (Markov for an
+increasing function, Chernoff, the weak law of large numbers,
+Cantelli). The lab compares exact and simulated tails with the bounds
+for seven distributions.
+
+Probabilities and bounds are checked against SciPy.
+
 ---
 
 ## Statistical Datasets
@@ -646,8 +690,8 @@ Homework 8 uses two classic datasets, stored in `data/regression/`:
 - Anscombe: F. J. Anscombe, "Graphs in statistical analysis", *The
   American Statistician* 27(1) (1973), 17–21.
 
-Homework 9.2 uses the same two files. Homework 9.1 uses simulated data
-only.
+Homework 9.2 uses the same two files. Homeworks 9.1 and 10 use
+simulated data or exact computations only.
 
 ---
 
@@ -697,7 +741,10 @@ statistics-lab/
     |   |-- hmw11.js
     |   |-- hmw12.js
     |   |-- hmw13.js
-    |   `-- hmw14.js
+    |   |-- hmw14.js
+    |   |-- hmw15.js
+    |   |-- hmw16.js
+    |   `-- hmw17.js
     |
     `-- homeworks/
         |
@@ -818,10 +865,23 @@ statistics-lab/
         |   |-- lab-ui.js
         |   `-- conclusion.js
         |
-        `-- hmw14/
-            |-- quadratic.js
-            |-- lab-ui.js
-            `-- conclusion.js
+        |-- hmw14/
+        |   |-- quadratic.js
+        |   |-- lab-ui.js
+        |   `-- conclusion.js
+        |
+        |-- hmw15/
+        |   |-- processes.js
+        |   |-- lab-ui.js
+        |   `-- conclusion.js
+        |
+        |-- hmw16/
+        |   |-- multinomial.js
+        |   `-- lab-ui.js
+        |
+        `-- hmw17/
+            |-- inequalities.js
+            `-- lab-ui.js
 ```
 
 **Note:** Internal folder names follow the order in which the
@@ -830,7 +890,8 @@ interactive modules were created, not the course numbering:
 `hmw5` and `hmw6` as Homework 4.1 and 4.2, `hmw7` and `hmw8` as
 Homework 5.1 and 5.2, `hmw9` as Homework 6, `hmw10` and `hmw11` as
 Homework 7.1 and 7.2, `hmw12` as Homework 8, `hmw13` and `hmw14` as
-Homework 9.1 and 9.2. Homework 4.1 and 4.2 reuse the random
+Homework 9.1 and 9.2, `hmw15`, `hmw16` and `hmw17` as Homework 10.1,
+10.2 and 10.3. Homework 4.1 and 4.2 reuse the random
 generator and the SVG charts of `hmw4`, and Homework 4.2 uses the
 Welford module of `hmw5`. Homework 5.1 and 5.2 reuse the SVG charts
 of `hmw4`; Homework 5.2 uses the trapezoidal and Simpson rules of
@@ -842,7 +903,10 @@ the CSV reader, the contingency tables and the χ² test of `hmw9`, the
 random generator and the charts of `hmw4`, and the normal generator
 of `hmw10`. Homework 9.1 uses the random generator and the charts of
 `hmw4`, ln Γ from `hmw9` and Φ from `hmw10`; Homework 9.2 uses the
-datasets, statistics and scatter chart of `hmw12`.
+datasets, statistics and scatter chart of `hmw12`. Homework 10.1
+drives its processes with the Poisson simulator of `hmw13`; Homeworks
+10.2 and 10.3 use ln Γ from `hmw9`, Φ from `hmw8` and the chart
+helpers of `hmw10`.
 
 ---
 
@@ -866,6 +930,9 @@ using vanilla JavaScript and ES Modules.
 - `js/homeworks/hmw12/` contains the correlation and regression statistics, the scatter chart with both regression lines and the independence simulation.
 - `js/homeworks/hmw13/` contains the Poisson process simulations, the exponential, Gamma and Poisson laws and the Kolmogorov–Smirnov test.
 - `js/homeworks/hmw14/` contains the least-squares parabola and the comparison of R² with r².
+- `js/homeworks/hmw15/` contains the Poisson-driven Brownian noise, the GBM and OU processes and their theoretical laws.
+- `js/homeworks/hmw16/` contains the exact multinomial and Poisson probabilities, the total variation distances and the multinomial sampler.
+- `js/homeworks/hmw17/` contains the seven distributions, their exact tails and the Markov, Chebyshev and Chernoff bounds.
 - `js/app.js` manages hash-based navigation and initialization.
 - `css/styles.css` provides shared styling and responsive layouts.
 - `data/corpus/` stores the statistical reference and evaluation texts.

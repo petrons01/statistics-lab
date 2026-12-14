@@ -13,6 +13,9 @@ import { renderHmw11 } from './pages/hmw11.js';
 import { renderHmw12 } from './pages/hmw12.js';
 import { renderHmw13 } from './pages/hmw13.js';
 import { renderHmw14 } from './pages/hmw14.js';
+import { renderHmw15 } from './pages/hmw15.js';
+import { renderHmw16 } from './pages/hmw16.js';
+import { renderHmw17 } from './pages/hmw17.js';
 import { initHmw1Simulator } from './homeworks/hmw1/simulator.js';
 import { initHmw1Statistics } from './homeworks/hmw1/statistics-ui.js';
 import { initHmw2Wallet } from './homeworks/hmw2/wallet-ui.js';
@@ -47,6 +50,9 @@ import { initHmw12Lab } from './homeworks/hmw12/regression-ui.js';
 import { initHmw12Independence } from './homeworks/hmw12/independence-ui.js';
 import { initHmw13Lab } from './homeworks/hmw13/lab-ui.js';
 import { initHmw14Lab } from './homeworks/hmw14/lab-ui.js';
+import { initHmw15Lab } from './homeworks/hmw15/lab-ui.js';
+import { initHmw16Lab } from './homeworks/hmw16/lab-ui.js';
+import { initHmw17Lab } from './homeworks/hmw17/lab-ui.js';
 
 // Per aggiungere un nuovo homework, crea il suo modulo e registralo qui.
 // Aggiungi anche il link alla sidebar (index.html) e una card alla dashboard (home.js).
@@ -149,6 +155,26 @@ const routes = {
     label: 'Homework 9.2',
     title: 'Homework 9.2 — Quadratic Regression and R²',
     render: renderHmw14
+  },
+
+  // Homework 10 has three exercises: 10.1, 10.2 and 10.3 use the internal
+  // names hmw15, hmw16 and hmw17.
+  '/hmw15': {
+    label: 'Homework 10.1',
+    title: 'Homework 10.1 — Geometric Brownian Motion and Ornstein–Uhlenbeck',
+    render: renderHmw15
+  },
+
+  '/hmw16': {
+    label: 'Homework 10.2',
+    title: 'Homework 10.2 — From the Multinomial to the Poisson Distribution',
+    render: renderHmw16
+  },
+
+  '/hmw17': {
+    label: 'Homework 10.3',
+    title: "Homework 10.3 — Markov's and Chebyshev's Inequalities",
+    render: renderHmw17
   }
 };
 
@@ -340,6 +366,21 @@ function navigate() {
 
     // Homework 9.2 — lab on real data (04).
     disposeHomework = initHmw14Lab();
+
+  } else if (path === '/hmw15') {
+
+    // Homework 10.1 — lab (05).
+    disposeHomework = initHmw15Lab();
+
+  } else if (path === '/hmw16') {
+
+    // Homework 10.2 — lab (04).
+    disposeHomework = initHmw16Lab();
+
+  } else if (path === '/hmw17') {
+
+    // Homework 10.3 — lab (05).
+    disposeHomework = initHmw17Lab();
 
   } else {
     
