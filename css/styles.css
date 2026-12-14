@@ -4988,3 +4988,20 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
   white-space: normal;
   min-width: 200px;
 }
+
+
+/* =====================================================
+   HOMEWORK 10 (internal: hmw15, hmw16, hmw17) — GBM AND OU, MULTINOMIAL LIMIT, TAIL INEQUALITIES
+   ===================================================== */
+
+/* 10.2: each cell of the joint table shows the multinomial (top) and the Poisson product (bottom) */
+
+.hmw16-cell-m,
+.hmw16-cell-q {
+  display: block;
+  line-height: 1.5;
+}
+
+.hmw16-cell-q {
+  color: #f8c879;
+}

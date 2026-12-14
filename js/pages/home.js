@@ -27,7 +27,7 @@ export function renderHome() {
           <h2 id="hw-title">Homework collection</h2>
         </div>
 
-        <span class="section-counter">09 UNITS · 14 EXERCISES</span>
+        <span class="section-counter">10 UNITS · 17 EXERCISES</span>
       </div>
 
       <!-- HOMEWORK 1 -->
@@ -723,6 +723,117 @@ export function renderHome() {
 
             <div class="card-bottom">
               <span class="tag">PARABOLA · R² · RESIDUALS</span>
+
+              <span class="homework-status homework-status--done">
+                <span aria-hidden="true">✓</span>
+                Done
+              </span>
+            </div>
+
+          </a>
+
+        </div>
+
+      </section>
+
+      <section class="homework-unit" aria-labelledby="homework-10-title">
+
+        <div class="section-heading">
+
+          <h3 id="homework-10-title">
+            Homework 10
+          </h3>
+
+          <span class="section-counter">
+            3/3 COMPLETED
+          </span>
+
+        </div>
+
+
+        <div class="homework-grid">
+
+          <!-- Homework 10.1 (internal route /hmw15) -->
+          <a class="homework-card" href="#/hmw15">
+
+            <div class="card-top">
+              <span class="card-code">HMW / 10.1</span>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
+
+            <div class="card-illustration wallet-illustration"
+                aria-hidden="true">
+              <span>N(t)</span><i>→</i><span>W(t)</span><i>→</i><span>S · X</span>
+            </div>
+
+            <h3>GBM and<br />Ornstein–Uhlenbeck</h3>
+
+            <p>
+              The Poisson simulation turned into Brownian noise, driving a compounding token price and a mean-reverting response time on the same random paths.
+            </p>
+
+            <div class="card-bottom">
+              <span class="tag">BROWNIAN LIMIT · GBM · OU</span>
+
+              <span class="homework-status homework-status--done">
+                <span aria-hidden="true">✓</span>
+                Done
+              </span>
+            </div>
+
+          </a>
+
+          <!-- Homework 10.2 (internal route /hmw16) -->
+          <a class="homework-card" href="#/hmw16">
+
+            <div class="card-top">
+              <span class="card-code">HMW / 10.2</span>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
+
+            <div class="card-illustration wallet-illustration"
+                aria-hidden="true">
+              <span>Mult(n, λ/n)</span><i>→</i><span>Poi(λ)</span>
+            </div>
+
+            <h3>Multinomial to<br />Poisson</h3>
+
+            <p>
+              Rare attack types among many connections: two proofs of the limit, independence in the limit, and the 1/n rate in total variation.
+            </p>
+
+            <div class="card-bottom">
+              <span class="tag">RARE EVENTS · TV DISTANCE</span>
+
+              <span class="homework-status homework-status--done">
+                <span aria-hidden="true">✓</span>
+                Done
+              </span>
+            </div>
+
+          </a>
+
+          <!-- Homework 10.3 (internal route /hmw17) -->
+          <a class="homework-card" href="#/hmw17">
+
+            <div class="card-top">
+              <span class="card-code">HMW / 10.3</span>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
+
+            <div class="card-illustration wallet-illustration"
+                aria-hidden="true">
+              <span>P(X ≥ a)</span><i>≤</i><span>μ/a</span>
+            </div>
+
+            <h3>Markov and<br />Chebyshev</h3>
+
+            <p>
+              Proofs for discrete, continuous and general variables, distributions that attain the bounds, and how loose the bounds are in practice.
+            </p>
+
+            <div class="card-bottom">
+              <span class="tag">TAIL BOUNDS · CHERNOFF</span>
 
               <span class="homework-status homework-status--done">
                 <span aria-hidden="true">✓</span>

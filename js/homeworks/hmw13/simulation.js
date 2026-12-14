@@ -53,10 +53,14 @@ function poissonCount(mu, uniform) {
   return k;
 }
 
-/** Arrival times of one path. */
-function simulatePath(method, lambda, horizon, slotP, uniform) {
+/**
+ * Arrival times of one path, until at least minCount arrivals and the
+ * horizon are reached. Exported for Homework 10.1, which drives
+ * Brownian-type processes with this Poisson noise (minCount = 0).
+ */
+export function simulatePath(method, lambda, horizon, slotP, uniform, minCount = N_MAX) {
   const times = [];
-  const enough = () => times.length >= N_MAX && times[times.length - 1] >= horizon;
+  const enough = () => times.length >= minCount && times.length > 0 && times[times.length - 1] >= horizon;
 
   if (method === 'slots') {
     const delta = slotP / lambda;
@@ -73,7 +77,7 @@ function simulatePath(method, lambda, horizon, slotP, uniform) {
     let start = 0;
     // Blocks are added in time order, so once the last block ends after
     // the horizon and N_MAX arrivals are known, nothing earlier is missing.
-    while (!(times.length >= N_MAX && start >= horizon)) {
+    while (!(times.length >= minCount && start >= horizon)) {
       const count = poissonCount(30, uniform);
       const local = Array.from({ length: count }, () => start + block * uniform()).sort((x, y) => x - y);
       times.push(...local);
